@@ -2,6 +2,7 @@
 
 import '../state/app_state.dart';
 import '../widgets/main_bottom_nav.dart';
+import '../widgets/relationship_summary_panel.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({
@@ -45,6 +46,8 @@ class ProfileScreen extends StatelessWidget {
               _ProfileTile(title: 'Longest streak', value: '${appState.longestStreakDays} days'),
               _ProfileTile(title: 'Reviews written', value: appState.totalReviewsCount.toString()),
               _ProfileTile(title: 'Saved watch plans', value: appState.plans.length.toString()),
+              const SizedBox(height: 12),
+              RelationshipSummaryPanel(appState: appState),
               const SizedBox(height: 18),
               Text('Achievements', style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 8),

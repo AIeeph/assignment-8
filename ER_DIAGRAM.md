@@ -1,55 +1,101 @@
-﻿# Streamy ER Diagram
+# Streamy ER Diagram - Chen Notation
 
 ```mermaid
-erDiagram
-  USER {
-    string id PK
-    string username
-    string theme_mode
-  }
+flowchart LR
+  %% Chen entities are rectangles
+  USER[USER]
+  MOVIE[MOVIE]
+  REVIEW[REVIEW]
+  SEARCH_HISTORY[SEARCH_HISTORY]
 
-  MOVIE {
-    string id PK
-    string title
-    string genre
-    double rating
-    string duration
-    string platform
-    bool is_series
-  }
+  %% Chen relationships are diamonds
+  SAVES{SAVES}
+  WATCHES{WATCHES}
+  TYPES{TYPES}
+  HAS_REVIEW{HAS}
+  WRITES{WRITES}
 
-  REVIEW {
-    string id PK
-    string movie_id FK
-    string author
-    int stars
-    string text
-    string language
-  }
+  %% USER attributes are ovals
+  user_id((id))
+  username((username))
+  theme_mode((theme_mode))
+  is_logged_in((is_logged_in))
 
-  FAVOURITE {
-    string user_id FK
-    string movie_id FK
-    datetime added_at
-  }
+  user_id --- USER
+  username --- USER
+  theme_mode --- USER
+  is_logged_in --- USER
 
-  WATCH_EVENT {
-    string user_id FK
-    string movie_id FK
-    datetime watched_at
-  }
+  %% MOVIE attributes
+  movie_id((id))
+  title((title))
+  image_url((image_url))
+  genre((genre))
+  rating((rating))
+  duration((duration))
+  description((description))
+  platform((platform))
+  is_series((is_series))
+  is_trending((is_trending))
 
-  SEARCH_HISTORY {
-    string user_id FK
-    string query
-    datetime created_at
-  }
+  movie_id --- MOVIE
+  title --- MOVIE
+  image_url --- MOVIE
+  genre --- MOVIE
+  rating --- MOVIE
+  duration --- MOVIE
+  description --- MOVIE
+  platform --- MOVIE
+  is_series --- MOVIE
+  is_trending --- MOVIE
 
-  USER ||--o{ FAVOURITE : saves
-  USER ||--o{ WATCH_EVENT : watches
-  USER ||--o{ SEARCH_HISTORY : types
-  MOVIE ||--o{ REVIEW : has
-  MOVIE ||--o{ FAVOURITE : included_in
-  MOVIE ||--o{ WATCH_EVENT : logged_in
+  %% REVIEW attributes
+  review_author((author))
+  review_comment((comment))
+  review_rating((rating))
+  review_created_at((created_at))
+
+  review_author --- REVIEW
+  review_comment --- REVIEW
+  review_rating --- REVIEW
+  review_created_at --- REVIEW
+
+  %% SEARCH_HISTORY attributes
+  search_query((query))
+  search_created_at((created_at))
+
+  search_query --- SEARCH_HISTORY
+  search_created_at --- SEARCH_HISTORY
+
+  %% Relationship attributes are also ovals
+  saved_added_at((added_at))
+  party_size((party_size))
+  watched_at((watched_at))
+
+  saved_added_at --- SAVES
+  party_size --- SAVES
+  watched_at --- WATCHES
+
+  %% Chen cardinalities
+  USER ---|"1"| SAVES
+  SAVES ---|"N"| MOVIE
+
+  USER ---|"1"| WATCHES
+  WATCHES ---|"N"| MOVIE
+
+  USER ---|"1"| TYPES
+  TYPES ---|"N"| SEARCH_HISTORY
+
+  MOVIE ---|"1"| HAS_REVIEW
+  HAS_REVIEW ---|"N"| REVIEW
+
+  USER ---|"1"| WRITES
+  WRITES ---|"N"| REVIEW
 ```
 
+Notation:
+
+- rectangles are entities;
+- diamonds are relationships;
+- ovals are attributes;
+- `1` and `N` show cardinality.
