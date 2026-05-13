@@ -3,14 +3,17 @@
 import '../state/app_state.dart';
 import '../widgets/main_bottom_nav.dart';
 import '../widgets/relationship_summary_panel.dart';
+import '../widgets/support_chat_panel.dart';
+import '../services/support_chat_service.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({
+  ProfileScreen({
     super.key,
     required this.appState,
-  });
+  }) : _supportChatService = SupportChatService();
 
   final AppState appState;
+  final SupportChatService _supportChatService;
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +51,8 @@ class ProfileScreen extends StatelessWidget {
               _ProfileTile(title: 'Saved watch plans', value: appState.plans.length.toString()),
               const SizedBox(height: 12),
               RelationshipSummaryPanel(appState: appState),
+              const SizedBox(height: 18),
+              SupportChatPanel(chatService: _supportChatService),
               const SizedBox(height: 18),
               Text('Achievements', style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 8),

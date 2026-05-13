@@ -1,6 +1,4 @@
-# Streamy ER Diagram - Chen Notation
 
-```mermaid
 flowchart LR
   %% Chen entities are rectangles
   USER[USER]
@@ -91,11 +89,3 @@ flowchart LR
 
   USER ---|"1"| WRITES
   WRITES ---|"N"| REVIEW
-```
-
-Notation:
-
-- rectangles are entities;
-- diamonds are relationships;
-- ovals are attributes;
-- `1` and `N` show cardinality.

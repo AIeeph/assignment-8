@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "328018804438",
+    "project_id": "streamyapp-7e9b8",
+    "storage_bucket": "streamyapp-7e9b8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328018804438:android:d424e93373b716b3081377",
+        "android_client_info": {
+          "package_name": "com.example.streamy_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCu9ZL0h6yxorft--4kt38HXeH0wZEM3bA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
